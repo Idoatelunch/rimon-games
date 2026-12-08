@@ -23,6 +23,7 @@
  "the-spear-stickman": "https://77pen.github.io/p3/the-spear-stickman/",
  "water-color-sort": "https://77pen.github.io/p3/water-color-sort/",
  "worlds-hardest-game-2": "https://77pen.github.io/p/worlds-hardest-game-2/",
+ "tomb-of-the-mask": "https://77pen.github.io/p8/tomb-of-the-mask/ (Unity WebGL; Rimon mobile patch: viewport, auto-OK, touch_tomb.js)",
  "pacman": "https://github.com/daleharvey/pacman (WTFPL), custom index.html",
  "bloxorz": "https://github.com/jgordon510/quick_bloxorz (CC BY, 33 original stages, p5.js 1.1.9 vendored)"
 }
