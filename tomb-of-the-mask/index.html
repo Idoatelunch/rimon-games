@@ -13,22 +13,60 @@
 <style>html,body{margin:0;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}.webgl-content,#gameContainer{position:absolute;top:0;left:0;width:100%;height:100%;margin:0}</style>
 </head>
 <body>
-<script src="UnityProgress.js"></script>
-<script src="d5fuh3d/UnityLoader.js"></script>
+<script src="UnityProgress.js?v=2"></script>
+<script src="d5fuh3d/UnityLoader.js?v=2"></script>
 <script>
-var H = window.RimonTombUnityHooks || {};
-try {
-  if (!window.WebGLRenderingContext || UnityLoader.SystemInfo.hasWebGL === 0) window.RimonTombError && RimonTombError('webgl', 'WebGL is not available in this browser');
-} catch (e) {}
-var gameInstance = UnityLoader.instantiate("gameContainer", "d5fuh3d/totm.json", {
-  compatibilityCheck: function (i, ok, err) { ok(); },
-  onProgress: UnityProgress,
-  Module: {
-    onRuntimeInitialized: function () { UnityProgress(gameInstance, "complete"); },
-    onAbort: function (m) { H.abort && H.abort(m); throw m; },
-    printErr: function (m) { try { console.error(m); } catch (e) {} H.printErr && H.printErr(m); }
+/* IndexedDB guard. Unity 2018.3 uses IndexedDB (UnityCache + IDBFS saves). In a third-party iframe Chrome can make
+   the first open() slow, hang or fail; the stock loader then never sends its downloads (stuck at 0%).
+   Probe IndexedDB briefly; if it does not answer, hide it so Unity falls back to plain downloads (saves will not persist). */
+(function () {
+  var q = location.search, forced = /[?&]nocache=1\b/.test(q);
+  function disableIdb(why) {
+    // Stand-in IndexedDB: every open() fails asynchronously (except Unity's '/idbfs-test' feature probe), so Unity's
+    // IDBFS/UnityCache take their normal "no storage" error paths instead of asserting or hanging.
+    var fake = {
+      open: function (name) {
+        var req = { error: null, result: null, onsuccess: null, onerror: null, onupgradeneeded: null, onblocked: null, readyState: 'pending' };
+        setTimeout(function () {
+          if (name === '/idbfs-test') { req.result = { close: function () {} }; req.readyState = 'done'; req.onsuccess && req.onsuccess({ target: req }); return; }
+          try { req.error = new DOMException('IndexedDB is not available here', 'SecurityError'); } catch (e) { req.error = new Error('IndexedDB is not available here'); }
+          req.readyState = 'done';
+          req.onerror && req.onerror({ target: req, type: 'error', preventDefault: function () {}, stopPropagation: function () {} });
+        }, 0);
+        return req;
+      },
+      deleteDatabase: function () { return fake.open('__x'); },
+      databases: function () { return Promise.reject(new Error('IndexedDB is not available here')); },
+      cmp: function () { return 0; }
+    };
+    try { Object.defineProperty(window, 'indexedDB', { configurable: true, get: function () { return fake; } }); } catch (e) {}
+    window.RimonTombInfo && RimonTombInfo('IndexedDB ' + why + ' - הטעינה ללא מטמון, ההתקדמות במשחק לא תישמר בדפדפן הזה');
   }
-});
+  function start() {
+    var H = window.RimonTombUnityHooks || {};
+    try {
+      if (!window.WebGLRenderingContext || UnityLoader.SystemInfo.hasWebGL === 0) window.RimonTombError && RimonTombError('webgl', 'WebGL is not available in this browser');
+    } catch (e) {}
+    window.gameInstance = UnityLoader.instantiate("gameContainer", "d5fuh3d/totm.json", {
+      compatibilityCheck: function (i, ok, err) { ok(); },
+      onProgress: UnityProgress,
+      Module: {
+        onRuntimeInitialized: function () { UnityProgress(window.gameInstance, "complete"); },
+        onAbort: function (m) { H.abort && H.abort(m); throw m; },
+        printErr: function (m) { try { console.error(m); } catch (e) {} H.printErr && H.printErr(m); }
+      }
+    });
+  }
+  if (forced) { disableIdb('disabled (nocache=1)'); start(); return; }
+  var done = false;
+  function go(ok, why) { if (done) return; done = true; if (!ok) disableIdb(why); start(); }
+  try {
+    var r = window.indexedDB.open('__rimon_probe');
+    r.onsuccess = function () { try { r.result.close(); window.indexedDB.deleteDatabase('__rimon_probe'); } catch (e) {} go(true); };
+    r.onerror = function (e) { try { e.preventDefault(); } catch (x) {} go(false, 'open failed'); };
+    setTimeout(function () { go(false, 'did not answer in 3s'); }, 3000);
+  } catch (e) { go(false, 'unavailable'); }
+})();
 </script>
 <div class="webgl-content">
   <div id="gameContainer" style="width:100%;height:100%;margin:auto"></div>
