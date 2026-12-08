@@ -40,6 +40,7 @@
     render();
   };
   setInterval(function () { if (!ready) render(); }, 1000);
+  build();
 
   // ---- error overlay ----
   function errUi() {
@@ -65,6 +66,19 @@
     } catch (e) {}
   }
   window.RimonTombError = showErr;
+  // Non-error notice (amber), e.g. "IndexedDB unavailable, loading without cache"
+  var infoBox;
+  window.RimonTombInfo = function (msg) {
+    try {
+      if (!document.body) return;
+      if (!infoBox) {
+        infoBox = css(document.createElement('div'), 'position:fixed;left:6px;right:6px;top:6px;z-index:2147483646;background:#5a3b00;color:#fff;border:2px solid #ffb300;border-radius:8px;padding:6px 10px;font:13px/1.35 Arial,sans-serif;direction:rtl;text-align:right;pointer-events:none;opacity:.95');
+        document.body.appendChild(infoBox);
+      }
+      infoBox.textContent = msg; infoBox.style.display = 'block';
+      clearTimeout(infoBox._t); infoBox._t = setTimeout(function () { infoBox.style.display = 'none'; }, 12000);
+    } catch (e) {}
+  };
   function isNoise(m) { return /ResizeObserver|Script error\.?$/i.test(String(m || '')); }
   window.addEventListener('error', function (e) {
     var m = (e && e.message) || (e && e.error && e.error.message) || 'error';
@@ -77,7 +91,23 @@
   // WebGL context creation failure / loss (events do not bubble, so capture on document)
   document.addEventListener('webglcontextcreationerror', function (e) { showErr('webgl', 'context creation failed: ' + (e.statusMessage || '')); }, true);
   document.addEventListener('webglcontextlost', function () { showErr('webgl', 'context lost'); }, true);
-  // Watchdog: still not running after 90s
+  // Watchdog 1: no download progress at all (0%) -> reload once without IndexedDB/cache (?nocache=1)
+  var noCache = /[?&]nocache=1\b/.test(location.search);
+  setInterval(function () {
+    if (ready || pct > 0) return;
+    var secs = (Date.now() - start) / 1000;
+    if (!noCache && secs > 12 && !window.__rimonReloading) {
+      window.__rimonReloading = true;
+      window.RimonTombInfo('אין התקדמות בטעינה (0% אחרי ' + Math.round(secs) + ' שניות) – טוען מחדש בלי מטמון…');
+      setTimeout(function () {
+        var u = location.href.split('#')[0]; u += (u.indexOf('?') < 0 ? '?' : '&') + 'nocache=1';
+        location.replace(u);
+      }, 1500);
+    } else if (noCache && secs > 25) {
+      showErr('timeout', 'no download progress after ' + Math.round(secs) + 's even with the cache disabled');
+    }
+  }, 1000);
+  // Watchdog 2: still not running after 90s
   setTimeout(function () { if (!ready) showErr('timeout', 'still loading after 90s (' + Math.round(pct * 100) + '%, phase ' + phase + ')'); }, 90000);
 
   // Hooks used by index.html for Unity's own callbacks
