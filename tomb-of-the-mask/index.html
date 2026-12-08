@@ -16,10 +16,18 @@
 <script src="UnityProgress.js"></script>
 <script src="d5fuh3d/UnityLoader.js"></script>
 <script>
+var H = window.RimonTombUnityHooks || {};
+try {
+  if (!window.WebGLRenderingContext || UnityLoader.SystemInfo.hasWebGL === 0) window.RimonTombError && RimonTombError('webgl', 'WebGL is not available in this browser');
+} catch (e) {}
 var gameInstance = UnityLoader.instantiate("gameContainer", "d5fuh3d/totm.json", {
   compatibilityCheck: function (i, ok, err) { ok(); },
   onProgress: UnityProgress,
-  Module: { onRuntimeInitialized: function () { UnityProgress(gameInstance, "complete"); } }
+  Module: {
+    onRuntimeInitialized: function () { UnityProgress(gameInstance, "complete"); },
+    onAbort: function (m) { H.abort && H.abort(m); throw m; },
+    printErr: function (m) { try { console.error(m); } catch (e) {} H.printErr && H.printErr(m); }
+  }
 });
 </script>
 <div class="webgl-content">
