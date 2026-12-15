@@ -25,5 +25,8 @@
  "worlds-hardest-game-2": "https://77pen.github.io/p/worlds-hardest-game-2/",
  "tomb-of-the-mask": "https://77pen.github.io/p8/tomb-of-the-mask/ (Unity WebGL; Rimon mobile patch: viewport, auto-OK, touch_tomb.js)",
  "pacman": "https://github.com/daleharvey/pacman (WTFPL), custom index.html",
- "bloxorz": "https://github.com/jgordon510/quick_bloxorz (CC BY, 33 original stages, p5.js 1.1.9 vendored)"
+ "bloxorz": "https://github.com/jgordon510/quick_bloxorz (CC BY, 33 original stages, p5.js 1.1.9 vendored)",
+ "chrome-dino": "https://github.com/wayou/t-rex-runner (5455bfa, BSD-3-Clause, Chromium)",
+ "hextris": "https://github.com/Hextris/hextris (gh-pages 3f4847d, GPL-3.0)",
+ "a-dark-room": "https://github.com/doublespeakgames/adarkroom (1fada46, MPL-2.0)"
 }
