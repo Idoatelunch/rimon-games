@@ -1,0 +1,3 @@
+# A Dark Room
+By Michael Townsend and contributors, doublespeak games (https://github.com/doublespeakgames/adarkroom, commit 1fada46). MPL-2.0, see LICENSE.md. Modified files: index.html, script/engine.js (source of the changes is this repository).
+Rimon changes: removed Google Analytics and the jQuery CDN (uses the bundled lib/jquery.min.js), removed the outbound logo link, allowed play on phones instead of redirecting to the app-store page, made "restart" delete only this game's save instead of clearing all site storage, prefixed the save keys (adarkroom_gameState, adarkroom_lang); added CSP, the no-pop-up guard and the save-sync bridge.
