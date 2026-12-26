@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; frame-src 'self' about: blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"><!--rimon-sync--><script src="/rimon-games/_sync/rimon-sync.js" data-mode="game" data-game="rimon-games/12-minibattles"></script>
-	<meta name="robots" content="noindex,nofollow" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"><script>/* Rimon guard: no pop-ups/new windows, no links out of the game */try{window.open=function(){return null};}catch(e){}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(_){return;}if(u.origin!==location.origin||a.target==='_blank'){e.preventDefault();e.stopPropagation();}},true);</script><!--rimon-sync--><script src="/rimon-games/_sync/rimon-sync.js" data-mode="game" data-game="rimon-games/12-minibattles"></script><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta http-equiv="pragma" content="no-cache" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
@@ -12,8 +12,9 @@
 
 	<!-- Set the title bar of the page -->
 	<title>12 MiniBattles</title>
-	<script src="./poki-stub.js"></script>
+	
 	<style>
+canvas { touch-action:none; user-select:none; -webkit-touch-callout:none; }
 		body {
 			background: #ffffff;
 			color: #cccccc;
@@ -52,35 +53,10 @@
 			<p>Your browser doesn't support HTML5 canvas.</p>
 		</canvas>
 
-		<script type="text/javascript" src="html5game/12mb_for_html5.js?YJKZB=528561031"></script>
-	</div>
-	<script>
-		var sdk 		= PokiSDK;
-		var pokiDebug 		= false;
-		
-		
-		function poki_log(t) {
-			if (pokiDebug) console.log(t);
-		}
-		
-		function poki_loading(percents) {
-			sdk.gameLoadingProgress({percentageDone: percents});
-		}
-
-		
-		window.onload = function() {
-			sdk.init().then(() => {
-				GameMaker_Init();			
-				sdk.gameLoadingStart();				
-			}).catch(() => {
-				GameMaker_Init();
-			});
-			sdk.setDebug(!1);
-		}
-		
-		document.getElementById("canvas").width 	= window.innerWidth;
-		document.getElementById("canvas").height 	= window.innerHeight;
-	</script>
-</body>
-
-</html>
+		<script>
+const noop=()=>{};
+const localSDK={init:noop,gameplayStart:noop,gameplayStop:noop,happytime:noop,addEventListener:noop,removeEventListener:noop,requestAd:()=>setTimeout(adError,0)};
+window.CrazyGames={CrazySDK:{getInstance:()=>localSDK}};
+</script><script src="html5game/12%20MINIBATTLES%20HTML5.js"></script></div>
+<script src="touch.js"></script>
+<script>window.onload=()=>{const c=document.getElementById("canvas");c.width=innerWidth;c.height=innerHeight;GameMaker_Init()}</script></body></html>

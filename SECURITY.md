@@ -11,3 +11,7 @@
 - Every page has the same CSP meta as the other games (no third-party scripts, frames or connections), the window.open guard plus a guard that blocks links out of the game.
 - ClamAV 1.4.6 (signatures updated 2026-12-15): 0 infected files. Static grep for ad/tracker SDKs, miners, window.open, top/parent redirects: none left in active code.
 - Runtime test (Chrome, desktop 1366x768 and Pixel 7 emulation, iframe from a foreign site, storage partitioning on): no pop-ups, no top-level navigation, no third-party requests, localStorage and IndexedDB work.
+
+## Chess Pro and 12 MiniBattles build 20
+- Both use the Hextris CSP, outbound link and popup guards, and Rimon save bridge. The game SDKs resolve locally without serving ads. Chess Pro's online services are outside the same-origin policy.
+- Local Chromium tests with the Pages paths verified a chess bot reply and simultaneous two-player input in mobile emulation. These builds were not included in the earlier antivirus scan.
