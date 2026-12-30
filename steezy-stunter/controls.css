@@ -1,0 +1,53 @@
+/* Leave the bike visible between the two thumb zones. */
+#touch {
+  --key: clamp(48px, min(7vw, 14vh), 68px);
+  --gap: clamp(8px, 1.3vw, 14px);
+  --step: calc(var(--key) + var(--gap));
+  --base: max(12px, env(safe-area-inset-bottom));
+  --big: calc(1.65 * var(--key));
+  --row: calc(var(--base) + var(--big) + var(--gap));
+  --left: max(12px, env(safe-area-inset-left));
+  --right: max(12px, env(safe-area-inset-right));
+}
+#touch .tbtn {
+  box-sizing: border-box;
+  inset: auto;
+  bottom: var(--base);
+  width: var(--key);
+  height: var(--key);
+  font-size: clamp(11px, 1.45vw, 14px);
+  padding: 2px;
+  line-height: 1.05;
+  background-color: rgba(10,10,12,.71);
+}
+#touch .tbtn.on { background: #f3f1ec; color:#151515 }
+#touch #tGas.on, #touch #tBrake.on { background:var(--red); color:white }
+#touch #tGas, #touch #tBrake, #touch #tPop {
+  width:var(--big); height:var(--big); font-size:15px;
+}
+#touch #tBrake { left:var(--left) }
+#touch #tPop { left:calc(var(--left) + var(--big) + var(--gap)) }
+#touch #tGas { right:var(--right) }
+#touch :is(#tStand,#tKnee,#tSwitch,#tSide) {
+  left:calc(var(--left) + var(--col) * var(--step));
+  bottom:var(--row);
+}
+#touch #tStand { --col:0 }
+#touch #tKnee { --col:1 }
+#touch #tSwitch { --col:2 }
+#touch #tSide { --col:3 }
+#touch :is(#tFob,#tSurf,#tDD,#tOne,#tLH,#tNH,#tCross,#tTC) {
+  right:calc(var(--right) + var(--col) * var(--step));
+  bottom:var(--row);
+}
+#touch #tFob, #touch #tOne { --col:0 }
+#touch #tSurf, #touch #tLH { --col:1 }
+#touch #tDD, #touch #tNH, #touch #tCross { --col:2 }
+#touch #tTC { --col:3 }
+#touch :is(#tOne,#tLH,#tNH) { bottom:calc(var(--row) + var(--step)) }
+#touch :is(#tCross,#tTC) { bottom:calc(var(--base) + .32 * var(--key)) }
+@media (max-height: 390px) {
+  body.touchmode #hDash { top: 21vh }
+  body.touchmode #hDash .dwrap { max-width: 36vh }
+}
+body.touchmode #pauseBtn { width:46px; height:46px }

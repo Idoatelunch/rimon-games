@@ -15,3 +15,7 @@
 ## Chess Pro and 12 MiniBattles build 20
 - Both use the Hextris CSP, outbound link and popup guards, and Rimon save bridge. The game SDKs resolve locally without serving ads. Chess Pro's online services are outside the same-origin policy.
 - Local Chromium tests with the Pages paths verified a chess bot reply and simultaneous two-player input in mobile emulation. These builds were not included in the earlier antivirus scan.
+
+## Steezy Stunter
+- Local scripts and fonts only. CSP blocks network connections, frames, forms and plugins. No ad requests observed in Free Ride.
+- Rimon save bridge loaded. Tested simultaneous Gas and Pop in Chromium touch emulation at landscape phone sizes.
